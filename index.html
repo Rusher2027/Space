@@ -250,7 +250,7 @@
     }
 
     .active-left-sidebar, .tracks-list-book {
-      max-height: 480px; /* Estirado hasta el selector de colores */
+      max-height: 480px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -635,7 +635,6 @@
         <div class="page-title">ALLIE</div>
         <div class="cyber-card"><span style="font-size:10px; text-transform:uppercase; color:#94a3b8;">Nombre</span><strong>Allie</strong></div>
         <div class="cyber-card"><span style="font-size:10px; text-transform:uppercase; color:#94a3b8;">Usuario</span><strong>Addictedtoyouu</strong></div>
-        <div class="cyber-card"><span style="font-size:10px; text-transform:uppercase; color:#94a3b8;">Altura</span><strong style="font-size:11px;">Mido menos que Bob Esponja</strong></div>
       </div>
 
       <!-- TARJETA SOUNDTRACK DE VIDA (IZQUIERDA) -->
@@ -694,9 +693,9 @@
         <!-- CUADRO GRANDE CON LA CANCIÓN SELECCIONADA -->
         <div class="side-widget-card" style="text-align: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2);">
           <div class="dynamic-accent-text" style="font-size: 10px; font-weight: bold; margin-bottom: 6px; letter-spacing: 1px;">SELECCIONADA</div>
-          <img id="side-preview-cover" src="https://i.postimg.cc/gk8nshzS/250x250-000000-80-0-0-(1).jpg" style="width: 85px; height: 85px; border-radius: 14px; object-fit: cover; border: 2px solid var(--accent-main); box-shadow: 0 5px 15px rgba(0,0,0,0.4); margin: 0 auto 6px;">
-          <div id="side-preview-title" style="font-size: 12px; font-weight: 900; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">Juno</div>
-          <div id="side-preview-artist" style="font-size: 10px; color: #94a3b8; margin-bottom: 8px;">Sabrina Carpenter</div>
+          <img id="side-preview-cover" src="https://i.postimg.cc/65CRvST5/250x250-000000-80-0-0.jpg" style="width: 85px; height: 85px; border-radius: 14px; object-fit: cover; border: 2px solid var(--accent-main); box-shadow: 0 5px 15px rgba(0,0,0,0.4); margin: 0 auto 6px;">
+          <div id="side-preview-title" style="font-size: 12px; font-weight: 900; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">hate that i made you love me</div>
+          <div id="side-preview-artist" style="font-size: 10px; color: #94a3b8; margin-bottom: 8px;">Ariana Grande</div>
           <button onclick="togglePlay()" style="background: var(--accent-main); color: #0f1117; border: none; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px var(--glow-color);" id="side-preview-btn">▶ Reproducir</button>
         </div>
 
@@ -712,7 +711,7 @@
         </div>
 
         <!-- ÚLTIMA CANCIÓN -->
-        <div class="side-widget-card" onclick="playSong(1)" style="cursor: pointer; transition: all 0.3s ease;" title="Reproducir Superestrella">
+        <div class="side-widget-card" onclick="playSong(2)" style="cursor: pointer; transition: all 0.3s ease;" title="Reproducir Superestrella">
           <div class="dynamic-accent-text" style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">ÚLTIMA CANCIÓN</div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <img src="https://i.postimg.cc/g0x3sJnZ/250x250-000000-80-0-0.jpg" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
@@ -776,9 +775,9 @@
 
         <!-- 2. REPRODUCTOR AL CENTRO -->
         <div class="massive-player" id="view-massive-player">
-          <img id="cyber-cover" src="https://i.postimg.cc/gk8nshzS/250x250-000000-80-0-0-(1).jpg" class="massive-cover" alt="Cover">
-          <div class="massive-song-title" id="cyber-title">Juno</div>
-          <div class="massive-song-artist" id="cyber-artist">Sabrina Carpenter</div>
+          <img id="cyber-cover" src="https://i.postimg.cc/65CRvST5/250x250-000000-80-0-0.jpg" class="massive-cover" alt="Cover">
+          <div class="massive-song-title" id="cyber-title">hate that i made you love me</div>
+          <div class="massive-song-artist" id="cyber-artist">Ariana Grande</div>
 
           <div class="massive-controls">
             <button class="m-ctrl-btn" onclick="prevSong()">⏮</button>
@@ -833,10 +832,11 @@
 
   </div>
 
-  <audio id="audio-player" src="Sabrina Carpenter - Juno.mp3"></audio>
+  <audio id="audio-player" src="Ariana Grande - hate that i made you love me.mp3"></audio>
 
   <script>
     const playlist = [
+      { file: 'Ariana Grande - hate that i made you love me.mp3', title: 'hate that i made you love me', artist: 'Ariana Grande', cover: 'https://i.postimg.cc/65CRvST5/250x250-000000-80-0-0.jpg', bgIcons: ['💛', '✨', '💛', '⭐', '💛', '✨', '💛'] },
       { file: 'Sabrina Carpenter - Juno.mp3', title: 'Juno', artist: 'Sabrina Carpenter', cover: 'https://i.postimg.cc/gk8nshzS/250x250-000000-80-0-0-(1).jpg', bgIcons: ['🌙', '⭐', '🌙', '⭐', '🌙', '⭐', '🌙'] },
       { file: 'Aitana - SUPERESTRELLA.mp3', title: 'SUPERESTRELLA', artist: 'Aitana', cover: 'https://i.postimg.cc/g0x3sJnZ/250x250-000000-80-0-0.jpg', bgIcons: ['✨', '⭐', '✨', '⭐', '✨', '⭐', '✨'] },
       { file: 'zzoilo - Mon Amour (Remix).mp3', title: 'Mon Amour (Remix)', artist: 'Zzoilo x Aitana', cover: 'https://i.postimg.cc/50wYKF10/artworks-z-GXe-TIC6Z17nhvx-J-1v9QKQ-t500x500.jpg', bgIcons: ['💖', '💕', '💗', '💓', '💖', '💕', '💗'] },
@@ -848,251 +848,243 @@
       { file: 'Aitana - TRANKIS.mp3', title: 'TRANKIS', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', bgIcons: ['💜', '✨', '🌌', '✨', '💜', '✨', '🌌'] },
       { file: 'Aitana - SEGUNDO INTENTO.mp3', title: 'SEGUNDO INTENTO', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', bgIcons: ['💫', '⭐', '💫', '⭐', '💫', '⭐', '💫'] },
       { file: 'Aitana - AQYNE.mp3', title: 'AQYNE', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', bgIcons: ['⚡', '🔮', '⚡', '🔮', '⚡', '🔮', '⚡'] },
-      { file: 'Aitana - Formentera.mp3', title: 'Formentera', artist: 'Aitana', cover: 'https://i.postimg.cc/gjvLKR0D/250x250-000000-80-0-0-(1).jpg', bgIcons: ['🌊', '☀️', '🏖️', '☀️', '🌊', '☀️', '🏖️'] },
-      { file: 'Aitana - EN EL CENTRO DE LA CAMA.mp3', title: 'EN EL CENTRO DE LA CAMA', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', bgIcons: ['🛏️', '🌙', '💤', '🌙', '🛏️', '🌙', '💤'] },
-      { file: 'Aitana - Más De Lo Que Aposté.mp3', title: 'Más De Lo Que Aposté', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', bgIcons: ['🎲', '✨', '💖', '✨', '🎲', '✨', '💖'] },
-      { file: 'Aitana - CUARTO AZUL.mp3', title: 'CUARTO AZUL', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', bgIcons: ['💙', '🏙️', '🧊', '🏙️', '💙', '🏙️', '🧊'] },
-      { file: 'Aitana - Quieres.mp3', title: 'Quieres', artist: 'Aitana', cover: 'https://i.postimg.cc/nhnB0dB4/250x250-000000-80-0-0-(2).jpg', bgIcons: ['🔥', '💋', '❤️', '💋', '🔥', '💋', '❤️'] },
-      { file: 'Aitana - DE 1 BESO A 2 BESOS.mp3', title: 'DE 1 BESO A 2 BESOS', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', bgIcons: ['💋', '💕', '💋', '💕', '💋', '💕', '💋'] }
+      { file: 'Aitana - Formentera.mp3', title: 'Formentera', artist: 'Aitana', cover: 'https://i.postimg.cc/gjvLKR0D/250x250-000000-80-0-0-(1).jpg', bgIcons: ['🌊', '☀️', '🏖️', '☀️', '🌊', '☀️', '🏖️'] }
     ];
 
-    let currentIdx = 0;
+    let currentIndex = 0;
     const audio = document.getElementById('audio-player');
+    const bookPlaylistContainer = document.getElementById('book-playlist-container');
+    const cyberPlaylist = document.getElementById('cyber-playlist');
 
-    function formatTime(seconds) {
-      const minutes = Math.floor(seconds / 60);
-      const secs = Math.floor(seconds % 60);
-      return `${minutes}:${secs < 10 ? '0' : ''}${secs}`;
-    }
-
-    function setVolume(val) {
-      audio.volume = val;
-    }
-
-    function seekAudio(event) {
-      const bar = event.currentTarget;
-      const rect = bar.getBoundingClientRect();
-      const clickPosition = (event.clientX - rect.left) / bar.offsetWidth;
-      if (audio.duration) {
-        audio.currentTime = clickPosition * audio.duration;
-      }
-    }
-
-    function updateAuraTheme(index) {
-      document.body.classList.remove('aura-0', 'aura-1', 'aura-2', 'aura-3', 'aura-4', 'aura-5', 'aura-6', 'aura-7');
-      document.body.classList.add(`aura-${index % 8}`);
-
-      const icons = playlist[index].bgIcons;
+    function applySongEffects(song) {
+      const icons = song.bgIcons || ['🌙', '⭐', '🌙', '⭐', '🌙', '⭐', '🌙'];
       for (let i = 1; i <= 7; i++) {
-        const iconElem = document.getElementById(`bg-icon-${i}`);
-        if (iconElem) {
-          iconElem.textContent = icons[(i - 1) % icons.length];
-        }
+        const bgEl = document.getElementById(`bg-icon-${i}`);
+        if (bgEl) bgEl.textContent = icons[(i - 1) % icons.length];
       }
-
       for (let i = 1; i <= 6; i++) {
-        const noteElem = document.getElementById(`note-${i}`);
-        if (noteElem) {
-          noteElem.textContent = icons[(i - 1) % icons.length];
-        }
+        const noteEl = document.getElementById(`note-${i}`);
+        if (noteEl) noteEl.textContent = icons[(i - 1) % icons.length];
       }
     }
-
-    function manualAura(index) {
-      document.body.classList.remove('aura-0', 'aura-1', 'aura-2', 'aura-3', 'aura-4', 'aura-5', 'aura-6', 'aura-7');
-      document.body.classList.add(`aura-${index}`);
-    }
-
-    function updateClock() {
-      const now = new Date();
-      now.setHours(now.getHours() + 1);
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const seconds = String(now.getSeconds()).padStart(2, '0');
-      const clockElem = document.getElementById('live-clock');
-      if (clockElem) {
-        clockElem.textContent = `${hours}:${minutes}:${seconds}`;
-      }
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    function updateYearProgress() {
-      const now = new Date();
-      const startOfYear = new Date(now.getFullYear(), 0, 1);
-      const endOfYear = new Date(now.getFullYear() + 1, 0, 1);
-      
-      const elapsed = now - startOfYear;
-      const total = endOfYear - startOfYear;
-      const percentage = ((elapsed / total) * 100).toFixed(1);
-
-      const labelElem = document.getElementById('year-label');
-      const pctElem = document.getElementById('year-percentage');
-      const fillElem = document.getElementById('year-progress-fill');
-
-      if (labelElem) labelElem.textContent = now.getFullYear();
-      if (pctElem) pctElem.textContent = `${percentage}%`;
-      if (fillElem) fillElem.style.width = `${percentage}%`;
-    }
-    updateYearProgress();
 
     function renderPlaylists() {
-      const activeSong = playlist[currentIdx];
+      bookPlaylistContainer.innerHTML = '';
+      cyberPlaylist.innerHTML = '';
 
-      document.getElementById('side-preview-cover').src = activeSong.cover;
-      document.getElementById('side-preview-title').textContent = activeSong.title;
-      document.getElementById('side-preview-artist').textContent = activeSong.artist;
-      document.getElementById('side-preview-btn').textContent = audio.paused ? '▶ Reproducir' : '❚❚ Pausa';
-
-      const bookContainer = document.getElementById('book-playlist-container');
-      bookContainer.innerHTML = playlist.map((song, i) => `
-        <div class="track-item-book" onclick="playSong(${i})">
-          <img src="${song.cover}" style="width:36px; height:36px; border-radius:8px; object-fit:cover; border:1px solid rgba(255,255,255,0.2);">
-          <div style="flex:1;">
-            <div style="font-size:11px; font-weight:700;">${song.title}</div>
-            <div style="font-size:9px; color:#94a3b8;">${song.artist}</div>
+      playlist.forEach((song, idx) => {
+        const bookItem = document.createElement('div');
+        bookItem.className = 'track-item-book';
+        bookItem.onclick = () => selectSongPreview(idx);
+        bookItem.innerHTML = `
+          <img src="${song.cover}" alt="${song.title}">
+          <div style="overflow:hidden; flex:1;">
+            <div style="font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${song.title}</div>
+            <div style="font-size:9px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${song.artist}</div>
           </div>
-        </div>
-      `).join('');
+        `;
+        bookPlaylistContainer.appendChild(bookItem);
 
-      const cyberContainer = document.getElementById('cyber-playlist');
-      cyberContainer.innerHTML = playlist.map((song, i) => `
-        <div class="active-track-item ${i === currentIdx ? 'active' : ''}" onclick="playSong(${i})">
-          <img src="${song.cover}" class="active-track-thumb">
-          <div style="flex:1; overflow:hidden;">
-            <div style="font-size:11px; font-weight:700; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${song.title}</div>
-            <div style="font-size:9px; color:#94a3b8; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">${song.artist}</div>
+        const activeItem = document.createElement('div');
+        activeItem.className = `active-track-item ${idx === currentIndex ? 'active' : ''}`;
+        activeItem.onclick = () => playSong(idx);
+        activeItem.innerHTML = `
+          <img src="${song.cover}" alt="${song.title}" class="active-track-thumb">
+          <div style="overflow:hidden; flex:1;">
+            <div style="font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${song.title}</div>
+            <div style="font-size:9px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${song.artist}</div>
           </div>
-        </div>
-      `).join('');
+        `;
+        cyberPlaylist.appendChild(activeItem);
+      });
     }
 
-    function updateUI() {
-      const song = playlist[currentIdx];
+    function selectSongPreview(idx) {
+      currentIndex = idx;
+      const song = playlist[idx];
+      document.getElementById('side-preview-cover').src = song.cover;
+      document.getElementById('side-preview-title').textContent = song.title;
+      document.getElementById('side-preview-artist').textContent = song.artist;
+      audio.src = song.file;
+      updatePlayerUI(song);
+      applySongEffects(song);
+    }
+
+    function updatePlayerUI(song) {
       document.getElementById('cyber-cover').src = song.cover;
       document.getElementById('cyber-title').textContent = song.title;
       document.getElementById('cyber-artist').textContent = song.artist;
       renderPlaylists();
     }
 
-    function playSong(index) {
-      currentIdx = index;
-      updateAuraTheme(currentIdx);
-      audio.src = playlist[currentIdx].file;
-      audio.play();
-
+    function playSong(idx) {
+      currentIndex = idx;
+      const song = playlist[currentIndex];
+      audio.src = song.file;
+      updatePlayerUI(song);
+      applySongEffects(song);
       document.body.classList.add('playing');
-      document.getElementById('cyber-play-btn').textContent = '❚❚';
-      updateUI();
+      audio.play().catch(() => {});
     }
 
     function togglePlay() {
+      const song = playlist[currentIndex];
+      if (!audio.src || audio.src === window.location.href) {
+        audio.src = song.file;
+      }
+      applySongEffects(song);
       if (audio.paused) {
-        if (!audio.currentTime) {
-          playSong(0);
-        } else {
-          audio.play();
-          document.body.classList.add('playing');
-          document.getElementById('cyber-play-btn').textContent = '❚❚';
-          document.getElementById('side-preview-btn').textContent = '❚❚ Pausa';
-        }
+        document.body.classList.add('playing');
+        audio.play().catch(() => {});
       } else {
         audio.pause();
-        document.body.classList.remove('playing');
-        document.getElementById('cyber-play-btn').textContent = '▶';
-        document.getElementById('side-preview-btn').textContent = '▶ Reproducir';
       }
     }
 
     function nextSong() {
-      currentIdx = (currentIdx + 1) % playlist.length;
-      playSong(currentIdx);
+      playSong((currentIndex + 1) % playlist.length);
     }
 
     function prevSong() {
-      currentIdx = (currentIdx - 1 + playlist.length) % playlist.length;
-      playSong(currentIdx);
+      playSong((currentIndex - 1 + playlist.length) % playlist.length);
+    }
+
+    function setVolume(val) {
+      audio.volume = val;
+    }
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function seekAudio(e) {
+      if (!audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = pct * audio.duration;
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const pct = (audio.currentTime / audio.duration) * 100;
+        document.getElementById('c-progress').style.width = `${pct}%`;
+        document.getElementById('c-time').textContent = formatTime(audio.currentTime);
+        document.getElementById('t-duration').textContent = formatTime(audio.duration);
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      document.getElementById('cyber-play-btn').textContent = '❚❚';
+      document.getElementById('side-preview-btn').textContent = '❚❚ Pausar';
+    });
+
+    audio.addEventListener('pause', () => {
+      document.getElementById('cyber-play-btn').textContent = '▶';
+      document.getElementById('side-preview-btn').textContent = '▶ Reproducir';
+    });
+
+    audio.addEventListener('ended', nextSong);
+
+    function manualAura(num) {
+      for (let i = 0; i <= 7; i++) {
+        document.body.classList.remove(`aura-${i}`);
+      }
+      document.body.classList.add(`aura-${num}`);
     }
 
     function switchTab(tab) {
       const playerView = document.getElementById('view-massive-player');
       const canvasView = document.getElementById('view-drawing-board');
-      const leftPlaylist = document.getElementById('cyber-playlist');
-      const rightVibe = document.querySelector('.active-right-sidebar');
-
-      const btnPlayer = document.getElementById('tab-player');
-      const btnCanvas = document.getElementById('tab-canvas');
-
-      playerView.style.display = 'none';
-      canvasView.classList.remove('active');
-      if (leftPlaylist) leftPlaylist.style.display = 'none';
-      if (rightVibe) rightVibe.style.display = 'none';
-
-      btnPlayer.classList.remove('active');
-      btnCanvas.classList.remove('active');
+      const tabPlayer = document.getElementById('tab-player');
+      const tabCanvas = document.getElementById('tab-canvas');
 
       if (tab === 'player') {
         playerView.style.display = 'flex';
-        if (leftPlaylist) leftPlaylist.style.display = 'flex';
-        if (rightVibe) rightVibe.style.display = 'flex';
-        btnPlayer.classList.add('active');
-      } else if (tab === 'canvas') {
+        canvasView.classList.remove('active');
+        tabPlayer.classList.add('active');
+        tabCanvas.classList.remove('active');
+      } else {
+        playerView.style.display = 'none';
         canvasView.classList.add('active');
-        btnCanvas.classList.add('active');
+        tabPlayer.classList.remove('active');
+        tabCanvas.classList.add('active');
       }
     }
 
-    const canvas = document.getElementById('draw-canvas');
-    const ctx = canvas.getContext('2d');
-    let painting = false;
+    const drawCanvas = document.getElementById('draw-canvas');
+    const drawCtx = drawCanvas.getContext('2d');
+    let drawing = false;
 
-    function startPosition(e) { painting = true; draw(e); }
-    function endedPosition() { painting = false; ctx.beginPath(); }
-    function draw(e) {
-      if (!painting) return;
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#1e1b18';
+    drawCtx.strokeStyle = '#0f1117';
+    drawCtx.lineWidth = 3;
+    drawCtx.lineCap = 'round';
 
-      const rect = canvas.getBoundingClientRect();
-      const x = (e.clientX || e.touches[0].clientX) - rect.left;
-      const y = (e.clientY || e.touches[0].clientY) - rect.top;
-
-      ctx.lineTo(x, y);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(x, y);
+    function getPos(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
     }
 
-    canvas.addEventListener('mousedown', startPosition);
-    canvas.addEventListener('mouseup', endedPosition);
-    canvas.addEventListener('mousemove', draw);
-    canvas.addEventListener('touchstart', startPosition);
-    canvas.addEventListener('touchend', endedPosition);
-    canvas.addEventListener('touchmove', draw);
+    drawCanvas.addEventListener('mousedown', (e) => {
+      drawing = true;
+      const pos = getPos(e);
+      drawCtx.beginPath();
+      drawCtx.moveTo(pos.x, pos.y);
+    });
+
+    drawCanvas.addEventListener('mousemove', (e) => {
+      if (!drawing) return;
+      const pos = getPos(e);
+      drawCtx.lineTo(pos.x, pos.y);
+      drawCtx.stroke();
+    });
+
+    window.addEventListener('mouseup', () => { drawing = false; });
+
+    drawCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      drawing = true;
+      const pos = getPos(e);
+      drawCtx.beginPath();
+      drawCtx.moveTo(pos.x, pos.y);
+    }, { passive: false });
+
+    drawCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!drawing) return;
+      const pos = getPos(e);
+      drawCtx.lineTo(pos.x, pos.y);
+      drawCtx.stroke();
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => { drawing = false; });
 
     function clearCanvas() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
     }
 
-    audio.addEventListener('timeupdate', () => {
-      const fill = document.getElementById('c-progress');
-      const cTime = document.getElementById('c-time');
-      const tDur = document.getElementById('t-duration');
-      if (audio.duration && fill) {
-        fill.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
-        cTime.textContent = formatTime(audio.currentTime);
-        tDur.textContent = formatTime(audio.duration);
-      }
-    });
+    function updateClockAndYear() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString('es-ES', { hour12: false });
 
-    audio.addEventListener('loadedmetadata', () => {
-      document.getElementById('t-duration').textContent = formatTime(audio.duration);
-    });
+      const year = now.getFullYear();
+      const start = new Date(year, 0, 1);
+      const end = new Date(year + 1, 0, 1);
+      const pct = Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100));
 
-    audio.addEventListener('ended', nextSong);
+      document.getElementById('year-label').textContent = year;
+      document.getElementById('year-percentage').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('year-progress-fill').style.width = `${pct}%`;
+    }
+
     renderPlaylists();
+    applySongEffects(playlist[0]);
+    updateClockAndYear();
+    setInterval(updateClockAndYear, 1000);
   </script>
-
 </body>
 </html>
