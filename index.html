@@ -722,7 +722,7 @@
           </div>
         </div>
 
-        <!-- HORA LOCAL -->
+        <!-- HORA LOCAL (PERÚ) -->
         <div class="side-widget-card" style="text-align: center; padding: 10px;">
           <div class="dynamic-accent-text" style="font-size: 9px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">Hora Local</div>
           <div id="live-clock" style="font-size: 16px; font-weight: 900; margin-top: 4px;">00:00:00</div>
@@ -782,3 +782,353 @@
           <div class="massive-controls">
             <button class="m-ctrl-btn" onclick="prevSong()">⏮</button>
             <button class="m-play-btn" id="cyber-play-btn" onclick="togglePlay()">❚❚</button>
+            <button class="m-ctrl-btn" onclick="nextSong()">⏭</button>
+          </div>
+
+          <div class="massive-progress">
+            <span id="c-time">0:00</span>
+            <div class="progress-bar-bg" onclick="seekAudio(event)">
+              <div class="progress-bar-fill" id="c-progress"></div>
+            </div>
+            <span id="t-duration">0:00</span>
+          </div>
+        </div>
+
+        <!-- Pizarra -->
+        <div class="drawing-panel" id="view-drawing-board">
+          <canvas id="draw-canvas" width="620" height="300"></canvas>
+          <div class="drawing-tools">
+            <button class="draw-btn" onclick="clearCanvas()">🧹 Limpiar Pizarra</button>
+            <span style="font-size: 11px; color: #94a3b8;">Dibuja o escribe libremente en la hoja blanca</span>
+          </div>
+        </div>
+
+        <!-- 3. WIDGET DERECHO: VIBE Y BARRA DE VOLUMEN ABAJO -->
+        <div class="active-right-sidebar">
+          <div class="vibe-card">
+            <div style="font-size: 11px; font-weight: bold; color: #ffffff; letter-spacing: 1px; margin-bottom: 2px;">AMBIENTE ACTUAL</div>
+            <div style="font-size: 9px; color: #94a3b8; margin-bottom: 6px;">Pop &bull; Sesiones Nocturnas</div>
+            <div class="equalizer-bars">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+            <div style="font-size: 10px; color: var(--accent-main); font-weight: bold; margin-top: 4px;">♪ Reproduciendo en Vivo ♪</div>
+          </div>
+
+          <!-- BARRA DE VOLUMEN EN LA DERECHA -->
+          <div class="sidebar-volume-box">
+            <span>🔊</span>
+            <input type="range" min="0" max="1" step="0.01" value="1" oninput="setVolume(this.value)">
+          </div>
+        </div>
+
+      </div>
+
+      <div></div>
+    </div>
+
+  </div>
+
+  <audio id="audio-player" src="Ariana Grande - hate that i made you love me.mp3"></audio>
+
+  <script>
+    const playlist = [
+      { file: 'Ariana Grande - hate that i made you love me.mp3', title: 'hate that i made you love me', artist: 'Ariana Grande', cover: 'https://i.postimg.cc/65CRvST5/250x250-000000-80-0-0.jpg', aura: 2, bgIcons: ['💛', '✨', '💛', '⭐', '💛', '✨', '💛'] },
+      { file: 'Sabrina Carpenter - Juno.mp3', title: 'Juno', artist: 'Sabrina Carpenter', cover: 'https://i.postimg.cc/gk8nshzS/250x250-000000-80-0-0-(1).jpg', aura: 1, bgIcons: ['🌙', '⭐', '🌙', '⭐', '🌙', '⭐', '🌙'] },
+      { file: 'Aitana - SUPERESTRELLA.mp3', title: 'SUPERESTRELLA', artist: 'Aitana', cover: 'https://i.postimg.cc/g0x3sJnZ/250x250-000000-80-0-0.jpg', aura: 2, bgIcons: ['✨', '⭐', '✨', '⭐', '✨', '⭐', '✨'] },
+      { file: 'zzoilo - Mon Amour (Remix).mp3', title: 'Mon Amour (Remix)', artist: 'Zzoilo x Aitana', cover: 'https://i.postimg.cc/50wYKF10/artworks-z-GXe-TIC6Z17nhvx-J-1v9QKQ-t500x500.jpg', aura: 3, bgIcons: ['💖', '💕', '💗', '💓', '💖', '💕', '💗'] },
+      { file: 'Aitana - CONEXIÓN PSÍQUICA.mp3', title: 'CONEXIÓN PSÍQUICA', artist: 'Aitana', cover: 'https://i.postimg.cc/L6T1Wtmw/250x250-000000-80-0-0-(1).jpg', aura: 4, bgIcons: ['🔮', '✨', '💜', '✨', '🔮', '✨', '💜'] },
+      { file: 'Aitana - Los Ángeles.mp3', title: 'Los Ángeles', artist: 'Aitana', cover: 'https://i.postimg.cc/dV5Gh8Xp/250x250-000000-80-0-0-(2).jpg', aura: 6, bgIcons: ['🌆', '✨', '🌃', '⭐', '🌆', '✨', '🌃'] },
+      { file: 'Aitana - 6 DE FEBRERO.mp3', title: '6 DE FEBRERO', artist: 'Aitana', cover: 'https://i.postimg.cc/d3cybnkk/1000x1000-000000-80-0-0.jpg', aura: 1, bgIcons: ['💙', '❄️', '🧊', '❄️', '💙', '❄️', '🧊'] },
+      { file: 'Quevedo - GRAN VÍA.mp3', title: 'GRAN VÍA', artist: 'Quevedo', cover: 'https://i.postimg.cc/DzW4mR1W/artworks-xg-Jx-AMw-MDHHPbjps-Fdya-Ow-t500x500.jpg', aura: 6, bgIcons: ['🔥', '⚡', '🕶️', '⚡', '🔥', '⚡', '🕶️'] },
+      { file: 'Morat - Presiento.mp3', title: 'Presiento', artist: 'Morat', cover: 'https://i.postimg.cc/jj9NXRR6/250x250-000000-80-0-0.jpg', aura: 5, bgIcons: ['🌿', '🍃', '🌸', '🍃', '🌿', '🍃', '🌸'] },
+      { file: 'Aitana - TRANKIS.mp3', title: 'TRANKIS', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', aura: 4, bgIcons: ['💜', '✨', '🌌', '✨', '💜', '✨', '🌌'] },
+      { file: 'Aitana - SEGUNDO INTENTO.mp3', title: 'SEGUNDO INTENTO', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', aura: 3, bgIcons: ['💫', '⭐', '💫', '⭐', '💫', '⭐', '💫'] },
+      { file: 'Aitana - AQYNE.mp3', title: 'AQYNE', artist: 'Aitana', cover: 'https://i.postimg.cc/rpKdP7mc/250x250-000000-80-0-0.jpg', aura: 4, bgIcons: ['⚡', '🔮', '⚡', '🔮', '⚡', '🔮', '⚡'] },
+      { file: 'Aitana - Formentera.mp3', title: 'Formentera', artist: 'Aitana', cover: 'https://i.postimg.cc/gjvLKR0D/250x250-000000-80-0-0-(1).jpg', aura: 5, bgIcons: ['🌊', '☀️', '🏖️', '☀️', '🌊', '☀️', '🏖️'] }
+    ];
+
+    let currentIndex = 0;
+    const audio = document.getElementById('audio-player');
+    const bookPlaylistContainer = document.getElementById('book-playlist-container');
+    const cyberPlaylist = document.getElementById('cyber-playlist');
+
+    function applyAura(num) {
+      const auraNum = typeof num === 'number' ? num : 0;
+      for (let i = 0; i <= 7; i++) {
+        document.body.classList.remove('aura-' + i);
+      }
+      document.body.classList.add('aura-' + auraNum);
+    }
+
+    function manualAura(num) {
+      applyAura(num);
+    }
+
+    function applySongEffects(song) {
+      applyAura(song.aura ?? 0);
+      const icons = song.bgIcons || ['🌙', '⭐', '🌙', '⭐', '🌙', '⭐', '🌙'];
+      for (let i = 1; i <= 7; i++) {
+        const bgEl = document.getElementById('bg-icon-' + i);
+        if (bgEl) bgEl.textContent = icons[(i - 1) % icons.length];
+      }
+      for (let i = 1; i <= 6; i++) {
+        const noteEl = document.getElementById('note-' + i);
+        if (noteEl) noteEl.textContent = icons[(i - 1) % icons.length];
+      }
+    }
+
+    function renderPlaylists() {
+      if (!bookPlaylistContainer || !cyberPlaylist) return;
+      bookPlaylistContainer.innerHTML = '';
+      cyberPlaylist.innerHTML = '';
+
+      playlist.forEach((song, idx) => {
+        const bookItem = document.createElement('div');
+        bookItem.className = 'track-item-book';
+        bookItem.onclick = () => playSong(idx);
+        bookItem.innerHTML =
+          '<img src="' + song.cover + '" alt="' + song.title + '">' +
+          '<div style="overflow:hidden; flex:1;">' +
+            '<div style="font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + song.title + '</div>' +
+            '<div style="font-size:9px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + song.artist + '</div>' +
+          '</div>';
+        bookPlaylistContainer.appendChild(bookItem);
+
+        const activeItem = document.createElement('div');
+        activeItem.className = 'active-track-item' + (idx === currentIndex ? ' active' : '');
+        activeItem.onclick = () => playSong(idx);
+        activeItem.innerHTML =
+          '<img src="' + song.cover + '" alt="' + song.title + '" class="active-track-thumb">' +
+          '<div style="overflow:hidden; flex:1;">' +
+            '<div style="font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + song.title + '</div>' +
+            '<div style="font-size:9px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + song.artist + '</div>' +
+          '</div>';
+        cyberPlaylist.appendChild(activeItem);
+      });
+    }
+
+    function updatePlayerUI(song) {
+      document.getElementById('side-preview-cover').src = song.cover;
+      document.getElementById('side-preview-title').textContent = song.title;
+      document.getElementById('side-preview-artist').textContent = song.artist;
+      document.getElementById('cyber-cover').src = song.cover;
+      document.getElementById('cyber-title').textContent = song.title;
+      document.getElementById('cyber-artist').textContent = song.artist;
+      renderPlaylists();
+    }
+
+    function playSong(idx) {
+      currentIndex = idx;
+      const song = playlist[currentIndex];
+      audio.src = song.file;
+      updatePlayerUI(song);
+      applySongEffects(song);
+      document.body.classList.add('playing');
+      audio.play().catch(() => {});
+    }
+
+    function togglePlay() {
+      const song = playlist[currentIndex];
+      if (!audio.src || audio.src === window.location.href) {
+        audio.src = song.file;
+      }
+      if (audio.paused) {
+        updatePlayerUI(song);
+        applySongEffects(song);
+        document.body.classList.add('playing');
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+        document.body.classList.remove('playing');
+      }
+    }
+
+    function nextSong() {
+      playSong((currentIndex + 1) % playlist.length);
+    }
+
+    function prevSong() {
+      playSong((currentIndex - 1 + playlist.length) % playlist.length);
+    }
+
+    function setVolume(val) {
+      audio.volume = val;
+    }
+
+    function formatTime(sec) {
+      if (isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function seekAudio(e) {
+      if (!audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = pct * audio.duration;
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const pct = (audio.currentTime / audio.duration) * 100;
+        document.getElementById('c-progress').style.width = pct + '%';
+        document.getElementById('c-time').textContent = formatTime(audio.currentTime);
+        document.getElementById('t-duration').textContent = formatTime(audio.duration);
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      document.getElementById('cyber-play-btn').textContent = '❚❚';
+      document.getElementById('side-preview-btn').textContent = '❚❚ Pausar';
+      document.body.classList.add('playing');
+      applySongEffects(playlist[currentIndex]);
+    });
+
+    audio.addEventListener('pause', () => {
+      document.getElementById('cyber-play-btn').textContent = '▶';
+      document.getElementById('side-preview-btn').textContent = '▶ Reproducir';
+      document.body.classList.remove('playing');
+    });
+
+    audio.addEventListener('ended', nextSong);
+
+    function switchTab(tab) {
+      const playerView = document.getElementById('view-massive-player');
+      const canvasView = document.getElementById('view-drawing-board');
+      const tabPlayer = document.getElementById('tab-player');
+      const tabCanvas = document.getElementById('tab-canvas');
+
+      if (tab === 'player') {
+        playerView.style.display = 'flex';
+        canvasView.classList.remove('active');
+        tabPlayer.classList.add('active');
+        tabCanvas.classList.remove('active');
+      } else {
+        playerView.style.display = 'none';
+        canvasView.classList.add('active');
+        tabPlayer.classList.remove('active');
+        tabCanvas.classList.add('active');
+      }
+    }
+
+    const drawCanvas = document.getElementById('draw-canvas');
+    const drawCtx = drawCanvas.getContext('2d');
+    let drawing = false;
+
+    drawCtx.strokeStyle = '#0f1117';
+    drawCtx.lineWidth = 3;
+    drawCtx.lineCap = 'round';
+
+    function getPos(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    drawCanvas.addEventListener('mousedown', (e) => {
+      drawing = true;
+      const pos = getPos(e);
+      drawCtx.beginPath();
+      drawCtx.moveTo(pos.x, pos.y);
+    });
+
+    drawCanvas.addEventListener('mousemove', (e) => {
+      if (!drawing) return;
+      const pos = getPos(e);
+      drawCtx.lineTo(pos.x, pos.y);
+      drawCtx.stroke();
+    });
+
+    window.addEventListener('mouseup', () => { drawing = false; });
+
+    drawCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      drawing = true;
+      const pos = getPos(e);
+      drawCtx.beginPath();
+      drawCtx.moveTo(pos.x, pos.y);
+    }, { passive: false });
+
+    drawCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!drawing) return;
+      const pos = getPos(e);
+      drawCtx.lineTo(pos.x, pos.y);
+      drawCtx.stroke();
+    }, { passive: false });
+
+    window.addEventListener('touchend', () => { drawing = false; });
+
+    function clearCanvas() {
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    }
+
+    function getPeruParts(date) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/Lima',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).formatToParts(date);
+        const map = {};
+        for (const p of parts) {
+          if (p.type !== 'literal') map[p.type] = p.value;
+        }
+        return {
+          year: Number(map.year),
+          month: Number(map.month),
+          day: Number(map.day),
+          hour: map.hour,
+          minute: map.minute,
+          second: map.second
+        };
+      } catch (e) {
+        const peruTime = new Date(date.getTime() + (date.getTimezoneOffset() - 300) * 60000);
+        const pad = (n) => String(n).padStart(2, '0');
+        return {
+          year: peruTime.getFullYear(),
+          month: peruTime.getMonth() + 1,
+          day: peruTime.getDate(),
+          hour: pad(peruTime.getHours()),
+          minute: pad(peruTime.getMinutes()),
+          second: pad(peruTime.getSeconds())
+        };
+      }
+    }
+
+    function updateClockAndYear() {
+      const now = new Date();
+      const peru = getPeruParts(now);
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        clockEl.textContent = peru.hour + ':' + peru.minute + ':' + peru.second;
+      }
+
+      const year = peru.year;
+      const startUtc = Date.UTC(year, 0, 1, 5, 0, 0);
+      const endUtc = Date.UTC(year + 1, 0, 1, 5, 0, 0);
+      const pct = Math.min(100, Math.max(0, ((now.getTime() - startUtc) / (endUtc - startUtc)) * 100));
+
+      document.getElementById('year-label').textContent = year;
+      document.getElementById('year-percentage').textContent = pct.toFixed(1) + '%';
+      document.getElementById('year-progress-fill').style.width = pct + '%';
+    }
+
+    updatePlayerUI(playlist[0]);
+    applyAura(0);
+    updateClockAndYear();
+    setInterval(updateClockAndYear, 1000);
+  </script>
+</body>
+</html>
