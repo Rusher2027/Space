@@ -18,14 +18,14 @@
     }
 
     /* PALETA DE COLORES GLOBAL QUE PINTA ABSOLUTAMENTE TODO EL SPACE */
-    body.aura-0 { --glow-color: rgba(255, 255, 255, 0.7); --accent-main: #ffffff; } /* Blanco */
-    body.aura-1 { --glow-color: rgba(56, 189, 248, 0.7); --accent-main: #38bdf8; }  /* Azul Celeste */
-    body.aura-2 { --glow-color: rgba(251, 191, 36, 0.7); --accent-main: #fbbf24; }  /* Amarillo */
-    body.aura-3 { --glow-color: rgba(244, 114, 182, 0.7); --accent-main: #f472b6; } /* Rosa */
-    body.aura-4 { --glow-color: rgba(192, 132, 252, 0.7); --accent-main: #c084fc; } /* Morado */
-    body.aura-5 { --glow-color: rgba(52, 211, 153, 0.7); --accent-main: #34d399; }  /* Verde Menta */
-    body.aura-6 { --glow-color: rgba(248, 113, 113, 0.7); --accent-main: #f87171; } /* Coral */
-    body.aura-7 { --glow-color: rgba(148, 163, 184, 0.5); --accent-main: #94a3b8; } /* Platino */
+    body.aura-0 { --glow-color: rgba(255, 255, 255, 0.7); --accent-main: #ffffff; }
+    body.aura-1 { --glow-color: rgba(56, 189, 248, 0.7); --accent-main: #38bdf8; }
+    body.aura-2 { --glow-color: rgba(251, 191, 36, 0.7); --accent-main: #fbbf24; }
+    body.aura-3 { --glow-color: rgba(244, 114, 182, 0.7); --accent-main: #f472b6; }
+    body.aura-4 { --glow-color: rgba(192, 132, 252, 0.7); --accent-main: #c084fc; }
+    body.aura-5 { --glow-color: rgba(52, 211, 153, 0.7); --accent-main: #34d399; }
+    body.aura-6 { --glow-color: rgba(248, 113, 113, 0.7); --accent-main: #f87171; }
+    body.aura-7 { --glow-color: rgba(148, 163, 184, 0.5); --accent-main: #94a3b8; }
 
     /* APLICACIÓN GLOBAL ESTRICTA A TÍTULOS, NOMBRES, CAMPOS Y LETRAS */
     .chapter-tag,
@@ -53,6 +53,22 @@
       padding: 20px;
       overflow-x: hidden;
       position: relative;
+    }
+
+    /* CAPA DE FUEGOS ARTIFICIALES EN FECHAS ESPECIALES */
+    #fireworks-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 5;
+      display: none;
+    }
+
+    body.festive-fireworks #fireworks-canvas {
+      display: block;
     }
 
     /* FIGURAS DINÁMICAS DE FONDO */
@@ -611,6 +627,9 @@
 </head>
 <body class="aura-0">
 
+  <!-- FUEGOS ARTIFICIALES EN FECHAS ESPECIALES -->
+  <canvas id="fireworks-canvas"></canvas>
+
   <!-- FIGURAS DINÁMICAS DE FONDO -->
   <div class="floating-bg-container" id="floating-bg">
     <div class="float-shape" style="left: 1%; animation-duration: 9s; animation-delay: 0s;" id="bg-icon-1">🌙</div>
@@ -629,11 +648,11 @@
       <div>
         <div class="chapter-tag">ARCHIVO &bull; PERFIL</div>
         <div class="profile-banner-container">
-          <img src="https://i.postimg.cc/X71Gn2dB/images.jpg" class="profile-banner-img" alt="Allie Space">
+          <img src="https://i.postimg.cc/X71Gn2dB/images.jpg" class="profile-banner-img" alt="~𝑨𝒍𝒍𝒊𝒆 Space">
         </div>
 
-        <div class="page-title">ALLIE</div>
-        <div class="cyber-card"><span style="font-size:10px; text-transform:uppercase; color:#94a3b8;">Nombre</span><strong>Allie</strong></div>
+        <div class="page-title">~𝑨𝒍𝒍𝒊𝒆</div>
+        <div class="cyber-card"><span style="font-size:10px; text-transform:uppercase; color:#94a3b8;">Nombre</span><strong>~𝑨𝒍𝒍𝒊𝒆</strong></div>
         <div class="cyber-card"><span style="font-size:10px; text-transform:uppercase; color:#94a3b8;">Usuario</span><strong>Addictedtoyouu</strong></div>
       </div>
 
@@ -728,7 +747,7 @@
           <div id="live-clock" style="font-size: 16px; font-weight: 900; margin-top: 4px;">00:00:00</div>
         </div>
 
-        <!-- BARRA DE PROGRESO DEL AÑO -->
+        <!-- BARRA DE PROGRESO DEL AÑO (2026 - 2030) -->
         <div class="side-widget-card" style="padding: 10px; text-align: center;">
           <div style="display: flex; justify-content: space-between; font-size: 9px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;">
             <span id="year-label" class="dynamic-accent-text">2026</span>
@@ -759,7 +778,7 @@
 
       <div class="header-row">
         <div class="corner-profile">
-          <div class="corner-title">ALLIE</div>
+          <div class="corner-title">~𝑨𝒍𝒍𝒊𝒆</div>
           <div class="corner-info">@Addictedtoyouu</div>
         </div>
         <div class="nav-tabs">
@@ -837,6 +856,12 @@
   <script>
     const playlist = [
       { file: 'Ariana Grande - hate that i made you love me.mp3', title: 'hate that i made you love me', artist: 'Ariana Grande', cover: 'https://i.postimg.cc/65CRvST5/250x250-000000-80-0-0.jpg', aura: 2, bgIcons: ['💛', '✨', '💛', '⭐', '💛', '✨', '💛'] },
+      { file: 'Sabrina Carpenter - Nonsense.mp3', title: 'Nonsense', artist: 'Sabrina Carpenter', cover: 'https://i.postimg.cc/Qxfc4KGW/250x250-000000-80-0-0.jpg', aura: 3, bgIcons: ['💖', '✨', '💕', '⭐', '💖', '✨', '💕'] },
+      { file: 'Ariana Grande - Love Me Harder.mp3', title: 'Love Me Harder', artist: 'Ariana Grande', cover: 'https://i.postimg.cc/LXSq6mKy/250x250-000000-80-0-0-(1).jpg', aura: 4, bgIcons: ['🔮', '✨', '💜', '⭐', '🔮', '✨', '💜'] },
+      { file: 'Taylor Swift - Style.mp3', title: 'Style', artist: 'Taylor Swift', cover: 'https://i.postimg.cc/HWZLFwnJ/250x250-000000-80-0-0-(2).jpg', aura: 1, bgIcons: ['💙', '✨', '🌙', '⭐', '💙', '✨', '🌙'] },
+      { file: 'Sabrina Carpenter - Read your Mind.mp3', title: 'Read your Mind', artist: 'Sabrina Carpenter', cover: 'https://i.postimg.cc/BbXJJzb4/250x250-000000-80-0-0-(3).jpg', aura: 2, bgIcons: ['💛', '⭐', '✨', '💛', '⭐', '✨', '💛'] },
+      { file: 'Sabrina Carpenter - Taste.mp3', title: 'Taste', artist: 'Sabrina Carpenter', cover: 'https://i.postimg.cc/L5YFcZQF/250x250-000000-80-0-0-(4).jpg', aura: 6, bgIcons: ['🍒', '✨', '💖', '⭐', '🍒', '✨', '💖'] },
+      { file: 'Sabrina Carpenter - Busy Woman.mp3', title: 'Busy Woman', artist: 'Sabrina Carpenter', cover: 'https://i.postimg.cc/3NmYyvjH/250x250-000000-80-0-0-(5).jpg', aura: 5, bgIcons: ['💚', '✨', '⚡', '⭐', '💚', '✨', '⚡'] },
       { file: 'Sabrina Carpenter - Juno.mp3', title: 'Juno', artist: 'Sabrina Carpenter', cover: 'https://i.postimg.cc/gk8nshzS/250x250-000000-80-0-0-(1).jpg', aura: 1, bgIcons: ['🌙', '⭐', '🌙', '⭐', '🌙', '⭐', '🌙'] },
       { file: 'Aitana - SUPERESTRELLA.mp3', title: 'SUPERESTRELLA', artist: 'Aitana', cover: 'https://i.postimg.cc/g0x3sJnZ/250x250-000000-80-0-0.jpg', aura: 2, bgIcons: ['✨', '⭐', '✨', '⭐', '✨', '⭐', '✨'] },
       { file: 'zzoilo - Mon Amour (Remix).mp3', title: 'Mon Amour (Remix)', artist: 'Zzoilo x Aitana', cover: 'https://i.postimg.cc/50wYKF10/artworks-z-GXe-TIC6Z17nhvx-J-1v9QKQ-t500x500.jpg', aura: 3, bgIcons: ['💖', '💕', '💗', '💓', '💖', '💕', '💗'] },
@@ -1107,6 +1132,74 @@
       }
     }
 
+    /* FUEGOS ARTIFICIALES: 24-25 DIC, 1 ENE Y 14 FEB (SIN TEXTO DE CUMPLEAÑOS) */
+    const fwCanvas = document.getElementById('fireworks-canvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    let sparks = [];
+    let fireworksActive = false;
+
+    function resizeFireworks() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFireworks);
+    resizeFireworks();
+
+    function isSpecialFireworksDate(peru) {
+      const m = peru.month;
+      const d = peru.day;
+      return (m === 12 && (d === 24 || d === 25)) || (m === 1 && d === 1) || (m === 2 && d === 14);
+    }
+
+    function spawnBurst() {
+      const palette = ['#fbbf24', '#38bdf8', '#f472b6', '#c084fc', '#34d399', '#f87171', '#ffffff'];
+      const cx = Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1;
+      const cy = Math.random() * fwCanvas.height * 0.55 + fwCanvas.height * 0.08;
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const count = 28;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 1.6 + Math.random() * 3.4;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.015,
+          color: color,
+          size: 2 + Math.random() * 2
+        });
+      }
+    }
+
+    function animateFireworks() {
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      if (fireworksActive && Math.random() < 0.06) {
+        spawnBurst();
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.04;
+        s.alpha -= s.decay;
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        fwCtx.save();
+        fwCtx.globalAlpha = Math.max(0, s.alpha);
+        fwCtx.fillStyle = s.color;
+        fwCtx.beginPath();
+        fwCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        fwCtx.fill();
+        fwCtx.restore();
+      }
+      requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+
     function updateClockAndYear() {
       const now = new Date();
       const peru = getPeruParts(now);
@@ -1115,14 +1208,21 @@
         clockEl.textContent = peru.hour + ':' + peru.minute + ':' + peru.second;
       }
 
-      const year = peru.year;
-      const startUtc = Date.UTC(year, 0, 1, 5, 0, 0);
-      const endUtc = Date.UTC(year + 1, 0, 1, 5, 0, 0);
+      const activeYear = Math.min(2030, Math.max(2026, peru.year));
+      const startUtc = Date.UTC(activeYear, 0, 1, 5, 0, 0);
+      const endUtc = Date.UTC(activeYear + 1, 0, 1, 5, 0, 0);
       const pct = Math.min(100, Math.max(0, ((now.getTime() - startUtc) / (endUtc - startUtc)) * 100));
 
-      document.getElementById('year-label').textContent = year;
+      document.getElementById('year-label').textContent = activeYear;
       document.getElementById('year-percentage').textContent = pct.toFixed(1) + '%';
       document.getElementById('year-progress-fill').style.width = pct + '%';
+
+      fireworksActive = isSpecialFireworksDate(peru);
+      if (fireworksActive) {
+        document.body.classList.add('festive-fireworks');
+      } else {
+        document.body.classList.remove('festive-fireworks');
+      }
     }
 
     updatePlayerUI(playlist[0]);
