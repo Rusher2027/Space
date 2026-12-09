@@ -170,6 +170,7 @@
       justify-content: space-between;
       transition: all 0.5s ease;
       background: rgba(24, 27, 36, 0.6);
+      min-width: 0;
     }
 
     .book-view-left { width: 32%; border-right: 1px solid rgba(255, 255, 255, 0.08); }
@@ -202,6 +203,8 @@
       justify-content: space-between;
       align-items: flex-start;
       width: 100%;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .corner-profile {
@@ -209,7 +212,7 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 14px;
       padding: 12px 18px;
-      min-width: 200px;
+      min-width: 180px;
       backdrop-filter: blur(10px);
     }
 
@@ -303,6 +306,7 @@
       cursor: pointer;
       transition: all 0.3s ease;
       backdrop-filter: blur(10px);
+      min-width: 0;
     }
 
     .active-track-item:hover, .active-track-item.active,
@@ -319,6 +323,7 @@
       border-radius: 8px;
       object-fit: cover;
       border: 1px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
     }
 
     /* REPRODUCTOR CENTRAL */
@@ -514,6 +519,8 @@
       cursor: crosshair;
       touch-action: none;
       box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      max-width: 100%;
+      height: auto;
     }
 
     .drawing-tools {
@@ -521,6 +528,8 @@
       gap: 12px;
       margin-top: 10px;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
     .draw-btn {
@@ -569,7 +578,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 5px;
+      font-size: 12px;
     }
 
     .chapter-tag {
@@ -588,6 +599,23 @@
       padding: 12px;
       margin-bottom: 10px;
       backdrop-filter: blur(8px);
+      min-width: 0;
+    }
+
+    .soundtrack-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+    }
+
+    .soundtrack-val {
+      text-align: right;
+      word-break: break-word;
     }
 
     /* SELECTOR DE TEMA SUTIL */
@@ -595,6 +623,7 @@
       display: flex;
       justify-content: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .aura-dot {
@@ -622,6 +651,96 @@
       background: var(--accent-main);
       box-shadow: 0 0 8px var(--glow-color);
       transition: width 0.5s ease;
+    }
+
+    /* ADAPTACIÓN RESPONSIVA PARA CELULAR */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+        align-items: flex-start;
+      }
+
+      .main-container {
+        flex-direction: column;
+        border-radius: 18px;
+        min-height: auto;
+      }
+
+      body.playing .main-container {
+        padding: 14px;
+      }
+
+      .book-view-left,
+      .book-view-center,
+      .book-view-right {
+        width: 100%;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        gap: 12px;
+      }
+
+      .book-view-right {
+        border-bottom: none;
+      }
+
+      .profile-banner-container {
+        width: 100%;
+        max-width: 180px;
+        height: 180px;
+        margin: 0 auto 10px;
+      }
+
+      .page-title {
+        text-align: center;
+      }
+
+      .tracks-list-book {
+        max-height: 280px;
+      }
+
+      .center-content-area {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .active-left-sidebar {
+        width: 100%;
+        max-height: 180px;
+        order: 2;
+      }
+
+      .massive-player {
+        max-width: 100%;
+        padding: 18px 14px;
+        order: 1;
+      }
+
+      .active-right-sidebar {
+        width: 100%;
+        order: 3;
+      }
+
+      .active-view {
+        min-height: auto;
+        gap: 12px;
+      }
+
+      .corner-profile {
+        width: 100%;
+        padding: 10px 14px;
+      }
+
+      .nav-tabs {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .tab-btn {
+        flex: 1;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -659,18 +778,18 @@
       <!-- TARJETA SOUNDTRACK DE VIDA (IZQUIERDA) -->
       <div style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 12px; margin-top: 10px;">
         <div class="dynamic-accent-text" style="font-size: 9px; text-transform: uppercase; font-weight: 800; letter-spacing: 2px; margin-bottom: 6px; text-align: center;">SOUNDTRACK &bull; VIDA</div>
-        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 8px;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div class="soundtrack-row">
             <span style="color: #94a3b8;">Estado:</span>
-            <strong class="dynamic-accent-text">Modo avión ✈️</strong>
+            <strong class="dynamic-accent-text soundtrack-val">Modo avión ✈️</strong>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 8px;">
+          <div class="soundtrack-row">
             <span style="color: #94a3b8;">Pensamiento:</span>
-            <strong class="dynamic-accent-text">Lo veía venir 👀</strong>
+            <strong class="dynamic-accent-text soundtrack-val">Lo veía venir 👀</strong>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 5px 8px; border-radius: 8px;">
+          <div class="soundtrack-row">
             <span style="color: #94a3b8;">Vibe:</span>
-            <strong class="dynamic-accent-text">3:00 AM & audífonos 🎧</strong>
+            <strong class="dynamic-accent-text soundtrack-val">3:00 AM & audífonos 🎧</strong>
           </div>
         </div>
       </div>
@@ -715,15 +834,15 @@
           <img id="side-preview-cover" src="https://i.postimg.cc/65CRvST5/250x250-000000-80-0-0.jpg" style="width: 85px; height: 85px; border-radius: 14px; object-fit: cover; border: 2px solid var(--accent-main); box-shadow: 0 5px 15px rgba(0,0,0,0.4); margin: 0 auto 6px;">
           <div id="side-preview-title" style="font-size: 12px; font-weight: 900; white-space: nowrap; text-overflow: ellipsis; overflow: hidden;">hate that i made you love me</div>
           <div id="side-preview-artist" style="font-size: 10px; color: #94a3b8; margin-bottom: 8px;">Ariana Grande</div>
-          <button onclick="togglePlay()" style="background: var(--accent-main); color: #0f1117; border: none; padding: 6px 16px; border-radius: 20px; font-size: 11px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px var(--glow-color);" id="side-preview-btn">▶ Reproducir</button>
+          <button onclick="togglePlay()" style="background: var(--accent-main); color: #0f1117; border: none; padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px var(--glow-color); max-width: 100%;" id="side-preview-btn">▶ Reproducir</button>
         </div>
 
         <div class="side-widget-card">
           <div class="dynamic-accent-text" style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">ÚLTIMO ÁLBUM</div>
           <div style="display: flex; align-items: center; gap: 8px;">
-            <img src="https://i.postimg.cc/g0x3sJnZ/250x250-000000-80-0-0.jpg" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
-            <div>
-              <div class="dynamic-accent-text" style="font-size: 10px; font-weight: bold;">CUARTO AZUL</div>
+            <img src="https://i.postimg.cc/g0x3sJnZ/250x250-000000-80-0-0.jpg" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0;">
+            <div style="min-width: 0;">
+              <div class="dynamic-accent-text" style="font-size: 10px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">CUARTO AZUL</div>
               <div style="font-size: 8px; color: #94a3b8;">2025 &bull; Álbum</div>
             </div>
           </div>
@@ -733,10 +852,10 @@
         <div class="side-widget-card" onclick="playLastSong()" style="cursor: pointer; transition: all 0.3s ease;" title="Reproducir Superestrella">
           <div class="dynamic-accent-text" style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">ÚLTIMA CANCIÓN</div>
           <div style="display: flex; align-items: center; gap: 8px;">
-            <img src="https://i.postimg.cc/g0x3sJnZ/250x250-000000-80-0-0.jpg" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
-            <div>
-              <div class="dynamic-accent-text" style="font-size: 10px; font-weight: bold;">SUPERESTRELLA</div>
-              <div style="font-size: 8px; color: #94a3b8;">Aitana &bull; Sencillo</div>
+            <img src="https://i.postimg.cc/g0x3sJnZ/250x250-000000-80-0-0.jpg" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex-shrink: 0;">
+            <div style="min-width: 0;">
+              <div class="dynamic-accent-text" style="font-size: 10px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SUPERESTRELLA</div>
+              <div style="font-size: 8px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Aitana &bull; Sencillo</div>
             </div>
           </div>
         </div>
@@ -1087,7 +1206,12 @@
       const rect = drawCanvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: clientX - rect.left, y: clientY - rect.top };
+      const scaleX = drawCanvas.width / (rect.width || 1);
+      const scaleY = drawCanvas.height / (rect.height || 1);
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
     }
 
     drawCanvas.addEventListener('mousedown', (e) => {
@@ -1243,9 +1367,13 @@
       }
 
       const activeYear = Math.min(2030, Math.max(2026, peru.year));
-      const startUtc = Date.UTC(activeYear, 0, 1, 5, 0, 0);
-      const endUtc = Date.UTC(activeYear + 1, 0, 1, 5, 0, 0);
-      const pct = Math.min(100, Math.max(0, ((now.getTime() - startUtc) / (endUtc - startUtc)) * 100));
+      const isLeap = (activeYear % 4 === 0 && activeYear % 100 !== 0) || (activeYear % 400 === 0);
+      const totalDaysInYear = isLeap ? 366 : 365;
+      const startOfYear = new Date(Date.UTC(activeYear, 0, 1));
+      const currentPeruDayStart = new Date(Date.UTC(peru.year, peru.month - 1, peru.day));
+      const dayOfYear = Math.floor((currentPeruDayStart - startOfYear) / 86400000);
+      const dayFraction = (Number(peru.hour) * 3600 + Number(peru.minute) * 60 + Number(peru.second)) / 86400;
+      const pct = Math.min(100, Math.max(0, ((dayOfYear + dayFraction) / totalDaysInYear) * 100));
 
       document.getElementById('year-label').textContent = activeYear;
       document.getElementById('year-percentage').textContent = pct.toFixed(1) + '%';
