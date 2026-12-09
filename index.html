@@ -653,7 +653,96 @@
       transition: width 0.5s ease;
     }
 
-    /* ADAPTACIÓN RESPONSIVA PARA CELULAR */
+    /* ADAPTACIÓN RESPONSIVA ACTIVADA POR CLASE .mobile-layout O PANTALLA ANGOSTA */
+    body.mobile-layout,
+    .main-container.mobile-layout {
+      padding: 10px;
+      align-items: flex-start;
+    }
+
+    .main-container.mobile-layout {
+      flex-direction: column;
+      border-radius: 18px;
+      min-height: auto;
+    }
+
+    body.mobile-layout.playing .main-container,
+    .main-container.mobile-layout.playing-box {
+      padding: 14px;
+    }
+
+    .main-container.mobile-layout .book-view-left,
+    .main-container.mobile-layout .book-view-center,
+    .main-container.mobile-layout .book-view-right {
+      width: 100%;
+      padding: 16px;
+      border-right: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 12px;
+    }
+
+    .main-container.mobile-layout .book-view-right {
+      border-bottom: none;
+    }
+
+    .main-container.mobile-layout .profile-banner-container {
+      width: 100%;
+      max-width: 180px;
+      height: 180px;
+      margin: 0 auto 10px;
+    }
+
+    .main-container.mobile-layout .page-title {
+      text-align: center;
+    }
+
+    .main-container.mobile-layout .tracks-list-book {
+      max-height: 280px;
+    }
+
+    .main-container.mobile-layout .center-content-area {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .main-container.mobile-layout .active-left-sidebar {
+      width: 100%;
+      max-height: 180px;
+      order: 2;
+    }
+
+    .main-container.mobile-layout .massive-player {
+      max-width: 100%;
+      padding: 18px 14px;
+      order: 1;
+    }
+
+    .main-container.mobile-layout .active-right-sidebar {
+      width: 100%;
+      order: 3;
+    }
+
+    .main-container.mobile-layout .active-view {
+      min-height: auto;
+      gap: 12px;
+    }
+
+    .main-container.mobile-layout .corner-profile {
+      width: 100%;
+      padding: 10px 14px;
+    }
+
+    .main-container.mobile-layout .nav-tabs {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .main-container.mobile-layout .tab-btn {
+      flex: 1;
+      text-align: center;
+    }
+
     @media (max-width: 768px) {
       body {
         padding: 10px;
@@ -1028,6 +1117,17 @@
     const audio = document.getElementById('audio-player');
     const bookPlaylistContainer = document.getElementById('book-playlist-container');
     const cyberPlaylist = document.getElementById('cyber-playlist');
+    const mainContainer = document.getElementById('main-container');
+
+    function syncResponsiveLayout() {
+      const vw = Math.min(window.innerWidth || 9999, document.documentElement.clientWidth || 9999);
+      const isMobile = vw <= 768;
+      document.body.classList.toggle('mobile-layout', isMobile);
+      mainContainer.classList.toggle('mobile-layout', isMobile);
+    }
+
+    window.addEventListener('resize', syncResponsiveLayout);
+    window.addEventListener('orientationchange', syncResponsiveLayout);
 
     function applyAura(num) {
       const auraNum = typeof num === 'number' ? num : 0;
@@ -1369,9 +1469,9 @@
       const activeYear = Math.min(2030, Math.max(2026, peru.year));
       const isLeap = (activeYear % 4 === 0 && activeYear % 100 !== 0) || (activeYear % 400 === 0);
       const totalDaysInYear = isLeap ? 366 : 365;
-      const startOfYear = new Date(Date.UTC(activeYear, 0, 1));
-      const currentPeruDayStart = new Date(Date.UTC(peru.year, peru.month - 1, peru.day));
-      const dayOfYear = Math.floor((currentPeruDayStart - startOfYear) / 86400000);
+      const startOfYear = Date.UTC(activeYear, 0, 1);
+      const currentPeruDayStart = Date.UTC(peru.year, peru.month - 1, peru.day);
+      const dayOfYear = Math.max(0, Math.floor((currentPeruDayStart - startOfYear) / 86400000));
       const dayFraction = (Number(peru.hour) * 3600 + Number(peru.minute) * 60 + Number(peru.second)) / 86400;
       const pct = Math.min(100, Math.max(0, ((dayOfYear + dayFraction) / totalDaysInYear) * 100));
 
@@ -1387,6 +1487,7 @@
       }
     }
 
+    syncResponsiveLayout();
     updatePlayerUI(playlist[0]);
     applyAura(0);
     updateClockAndYear();
