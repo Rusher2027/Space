@@ -38,7 +38,8 @@
     .cyber-card strong,
     .side-widget-card div,
     .track-item-book div div:first-child,
-    .active-track-item div div:first-child {
+    .active-track-item div div:first-child,
+    .friend-name {
       color: var(--accent-main) !important;
       transition: color 0.4s ease;
     }
@@ -602,6 +603,61 @@
       min-width: 0;
     }
 
+    /* CIRCULITOS DE AMISTADES */
+    .friends-circles-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .friend-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: 68px;
+      text-decoration: none;
+      transition: transform 0.25s ease;
+    }
+
+    .friend-slot-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .friend-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-main);
+      box-shadow: 0 0 10px var(--glow-color);
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .friend-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .friend-name {
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      max-width: 68px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .soundtrack-row {
       display: flex;
       justify-content: space-between;
@@ -963,6 +1019,30 @@
           </div>
           <div class="year-progress-bar-bg">
             <div class="year-progress-bar-fill" id="year-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- CIRCULITOS DE AMISTADES -->
+        <div class="side-widget-card" style="padding: 10px; margin-bottom: 0;">
+          <div class="friends-circles-row">
+            <div class="friend-slot" title="Loving">
+              <div class="friend-circle"></div>
+              <div class="friend-name">Loving</div>
+            </div>
+
+            <a href="https://xat.me/daybreakembrace" target="_blank" rel="noopener noreferrer" class="friend-slot friend-slot-link" title="daybreakembrace">
+              <div class="friend-circle">
+                <img src="https://xatimg.com/image/QqdYglPpcDBy.jpg" alt="daybreakembrace">
+              </div>
+              <div class="friend-name">daybreakembrace</div>
+            </a>
+
+            <a href="https://xat.me/rog3r" target="_blank" rel="noopener noreferrer" class="friend-slot friend-slot-link" title="rog3r">
+              <div class="friend-circle">
+                <img src="https://xatimg.com/image/WJbjg9Yyx2IW.jpg" alt="rog3r">
+              </div>
+              <div class="friend-name">rog3r</div>
+            </a>
           </div>
         </div>
 
